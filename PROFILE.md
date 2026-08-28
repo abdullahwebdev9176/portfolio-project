@@ -22,18 +22,30 @@ Over the past two years, I have worked on **150+ websites** for clients in the m
 
 ## Tech Stack & Skills
 
-### **Frontend**
-- **React.js** & **Next.js**
-- **HTML5** & **JavaScript (ES6+)**
-- **Tailwind CSS** & **Bootstrap**
-- **JQuery**
-- **TypeScript**
+### **Languages & Frameworks**
+- **JavaScript (ES6+)**, **TypeScript**, **React.js**, **Next.js**, **Node.js**, **Express.js**, **jQuery**
+
+### **Frontend & UI**
+- **Tailwind CSS**, **Bootstrap**, **Figma to HTML**, **Ant Design**, **Material UI**
 
 ### **State Management**
-- **Redux** & **Zustand**
+- **Redux**, **Zustand**, **Context API**
 
-### **Backend & Database**
-- **Node.js** & **Express**
+### **Tools & Database**
+- **Postman**, **MongoDB**, **Git**, **Freshdesk**
+
+### **CI/CD & Cloud**
+- **GitHub Actions**, **Docker**, **AWS EC2**, **SSH**, **Nginx**, **PM2**
+
+### **E-commerce & AI Tools**
+- **Shopify (Frontend/Liquid)**
+- **Claude**, **GitHub Copilot**, **Antigravity**, **Kiro**
+
+### **Other Technical Skills**
+- **REST API Integration**, **Performance Optimization**, **SEO**, **Responsive Web Design**, **React Query**
+
+### **Soft Skills**
+- **Communication**, **Team Collaboration**, **Problem Solving**, **Mentorship**, **Time Management**
 
 ---
 

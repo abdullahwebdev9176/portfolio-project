@@ -7,7 +7,10 @@ import {
   Code, Layout, FileCode, Cpu, Layers,
   Terminal, GitBranch, Chrome, PenTool,
   HeartHandshake, Users, Lightbulb, Clock,
-  Globe2, CheckCircle2 
+  Globe2, CheckCircle2, Server, Database,
+  Boxes, Cloud, ShoppingBag, Bot, Sparkles,
+  Zap, Search, Sliders, Workflow, Box,
+  Code2, Activity, Flame, RefreshCw
 } from 'lucide-react'
 
 const AboutSection = () => {
@@ -15,38 +18,76 @@ const AboutSection = () => {
 
     const tabs = [
         {
-            label: 'Skills',
+            label: 'Languages & Frameworks',
             content: [
-                { name: 'HTML5', desc: 'Markup Language', icon: <Code className="w-5 h-5 text-orange-500" /> },
-                { name: 'CSS3 / Tailwind', desc: 'Styling Frameworks', icon: <Layout className="w-5 h-5 text-blue-500" /> },
-                { name: 'JavaScript', desc: 'Core Programming', icon: <FileCode className="w-5 h-5 text-yellow-500" /> },
-                { name: 'React.js', desc: 'UI Library', icon: <Cpu className="w-5 h-5 text-cyan-500" /> },
-                { name: 'Next.js', desc: 'Fullstack Framework', icon: <Layers className="w-5 h-5 text-slate-800 dark:text-white" /> },
+                { name: 'JavaScript', desc: 'ES6+ Core Programming', icon: <FileCode className="w-5 h-5 text-yellow-500" /> },
+                { name: 'TypeScript', desc: 'Typed JavaScript Development', icon: <Code className="w-5 h-5 text-blue-500" /> },
+                { name: 'React.js', desc: 'Frontend Component UI Library', icon: <Cpu className="w-5 h-5 text-cyan-500" /> },
+                { name: 'Next.js', desc: 'Fullstack React Framework', icon: <Layers className="w-5 h-5 text-slate-800 dark:text-white" /> },
+                { name: 'Node.js', desc: 'Server-side JavaScript Runtime', icon: <Server className="w-5 h-5 text-emerald-500" /> },
+                { name: 'Express.js', desc: 'Node.js Web Framework', icon: <Server className="w-5 h-5 text-gray-500" /> },
+                { name: 'jQuery', desc: 'DOM Manipulation & AJAX', icon: <Code2 className="w-5 h-5 text-blue-400" /> },
             ],
         },
         {
-            label: 'Tools',
+            label: 'Frontend & UI',
             content: [
-                { name: 'VS Code', desc: 'Primary IDE', icon: <Terminal className="w-5 h-5 text-blue-500" /> },
-                { name: 'Git & GitHub', desc: 'Version Control', icon: <GitBranch className="w-5 h-5 text-orange-650" /> },
-                { name: 'Figma', desc: 'UI/UX Design Tools', icon: <PenTool className="w-5 h-5 text-purple-500" /> },
-                { name: 'Chrome DevTools', desc: 'Debugging & Profiling', icon: <Chrome className="w-5 h-5 text-emerald-500" /> },
+                { name: 'Tailwind CSS', desc: 'Utility-First Styling', icon: <Layout className="w-5 h-5 text-cyan-400" /> },
+                { name: 'Bootstrap', desc: 'Responsive Grid & Components', icon: <Layout className="w-5 h-5 text-purple-500" /> },
+                { name: 'Figma to HTML', desc: 'Pixel-perfect UI Conversion', icon: <PenTool className="w-5 h-5 text-pink-500" /> },
+                { name: 'Ant Design', desc: 'Enterprise React UI Library', icon: <Boxes className="w-5 h-5 text-red-500" /> },
+                { name: 'Material UI', desc: 'Google Material Design System', icon: <Layout className="w-5 h-5 text-blue-600" /> },
+            ],
+        },
+        {
+            label: 'State & Data',
+            content: [
+                { name: 'Redux', desc: 'Predictable State Container', icon: <Workflow className="w-5 h-5 text-purple-600" /> },
+                { name: 'Zustand', desc: 'Lightweight State Management', icon: <Sliders className="w-5 h-5 text-amber-600" /> },
+                { name: 'Context API', desc: 'React Native State Sharing', icon: <Layers className="w-5 h-5 text-indigo-500" /> },
+                { name: 'React Query', desc: 'Server State & Caching', icon: <RefreshCw className="w-5 h-5 text-rose-500" /> },
+                { name: 'MongoDB', desc: 'NoSQL Document Database', icon: <Database className="w-5 h-5 text-emerald-600" /> },
+            ],
+        },
+        {
+            label: 'CI/CD & Cloud',
+            content: [
+                { name: 'GitHub Actions', desc: 'Automated CI/CD Pipelines', icon: <Workflow className="w-5 h-5 text-blue-500" /> },
+                { name: 'Docker', desc: 'Containerization Platform', icon: <Box className="w-5 h-5 text-sky-500" /> },
+                { name: 'AWS EC2', desc: 'Cloud Server Hosting', icon: <Cloud className="w-5 h-5 text-amber-500" /> },
+                { name: 'SSH & Nginx', desc: 'Secure Access & Web Server', icon: <Terminal className="w-5 h-5 text-emerald-500" /> },
+                { name: 'PM2', desc: 'Node.js Production Process Manager', icon: <Activity className="w-5 h-5 text-teal-500" /> },
+            ],
+        },
+        {
+            label: 'E-commerce & AI Tools',
+            content: [
+                { name: 'Shopify (Liquid)', desc: 'E-commerce Store Development', icon: <ShoppingBag className="w-5 h-5 text-emerald-600" /> },
+                { name: 'Claude', desc: 'AI Coding & Problem Solving', icon: <Bot className="w-5 h-5 text-orange-500" /> },
+                { name: 'GitHub Copilot', desc: 'AI Code Completion', icon: <Sparkles className="w-5 h-5 text-blue-400" /> },
+                { name: 'Antigravity', desc: 'Agentic AI IDE Workflows', icon: <Flame className="w-5 h-5 text-indigo-500" /> },
+                { name: 'Kiro', desc: 'AI Assisted Development', icon: <Bot className="w-5 h-5 text-cyan-500" /> },
+            ],
+        },
+        {
+            label: 'Tools & Other',
+            content: [
+                { name: 'Postman', desc: 'API Testing & Documentation', icon: <Globe2 className="w-5 h-5 text-orange-500" /> },
+                { name: 'Git & GitHub', desc: 'Version Control Systems', icon: <GitBranch className="w-5 h-5 text-orange-600" /> },
+                { name: 'Freshdesk', desc: 'Customer Support Ticketing', icon: <CheckCircle2 className="w-5 h-5 text-green-500" /> },
+                { name: 'REST API Integration', desc: 'Scalable Backend Consumption', icon: <Globe2 className="w-5 h-5 text-blue-500" /> },
+                { name: 'Performance Optimization', desc: 'Core Web Vitals & Speed', icon: <Zap className="w-5 h-5 text-amber-500" /> },
+                { name: 'SEO & Responsive Design', desc: 'Search Rankings & Mobile First', icon: <Search className="w-5 h-5 text-teal-500" /> },
             ],
         },
         {
             label: 'Soft Skills',
             content: [
                 { name: 'Communication', desc: 'Clear verbal & written style', icon: <HeartHandshake className="w-5 h-5 text-rose-500" /> },
-                { name: 'Teamwork', desc: 'Collaborative contributor', icon: <Users className="w-5 h-5 text-indigo-500" /> },
+                { name: 'Team Collaboration', desc: 'Collaborative contributor', icon: <Users className="w-5 h-5 text-indigo-500" /> },
                 { name: 'Problem Solving', desc: 'Strong critical thinker', icon: <Lightbulb className="w-5 h-5 text-amber-500" /> },
+                { name: 'Mentorship', desc: 'Guiding junior developers', icon: <Users className="w-5 h-5 text-blue-500" /> },
                 { name: 'Time Management', desc: 'Organized & deadline-focused', icon: <Clock className="w-5 h-5 text-teal-500" /> },
-            ],
-        },
-        {
-            label: 'Languages',
-            content: [
-                { name: 'English', desc: 'Professional Working Proficiency', icon: <Globe2 className="w-5 h-5 text-blue-600" /> },
-                { name: 'Urdu', desc: 'Native/Bilingual Speaker', icon: <CheckCircle2 className="w-5 h-5 text-green-600" /> },
             ],
         },
     ];
@@ -95,7 +136,7 @@ const AboutSection = () => {
                                 <button
                                     key={tab.label}
                                     onClick={() => setActiveTab(idx)}
-                                    className={`px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-350 cursor-pointer ${
+                                    className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-350 cursor-pointer ${
                                         activeTab === idx
                                             ? 'bg-blue-600 text-white shadow-md shadow-blue-500/20'
                                             : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-black hover:bg-slate-300 dark:hover:bg-slate-850'
@@ -132,3 +173,4 @@ const AboutSection = () => {
 }
 
 export default AboutSection
+

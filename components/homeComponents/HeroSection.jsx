@@ -11,11 +11,14 @@ import BlueOutlineBtn from '../Buttons/BlueOutlineBtn'
 
 const HeroSection = () => {
   const techStack = [
-    { name: 'React', color: 'bg-blue-500/10 text-blue-500 border-blue-500/20' },
+    { name: 'React.js', color: 'bg-blue-500/10 text-blue-500 border-blue-500/20' },
     { name: 'Next.js', color: 'bg-slate-900/10 dark:bg-white/10 text-slate-800 dark:text-slate-200 border-slate-900/20 dark:border-white/20' },
+    { name: 'TypeScript', color: 'bg-blue-600/10 text-blue-600 border-blue-600/20' },
     { name: 'Tailwind CSS', color: 'bg-cyan-500/10 text-cyan-500 border-cyan-500/20' },
-    { name: 'JavaScript', color: 'bg-amber-500/10 text-amber-500 border-amber-500/20' },
-    { name: 'Figma to Code', color: 'bg-purple-500/10 text-purple-500 border-purple-500/20' },
+    { name: 'Node.js & Express', color: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' },
+    { name: 'Redux & Zustand', color: 'bg-purple-500/10 text-purple-500 border-purple-500/20' },
+    { name: 'Docker & CI/CD', color: 'bg-sky-500/10 text-sky-500 border-sky-500/20' },
+    { name: 'Shopify (Liquid)', color: 'bg-green-500/10 text-green-500 border-green-500/20' },
   ];
 
   return (

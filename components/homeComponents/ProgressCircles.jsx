@@ -1,18 +1,24 @@
 'use client'
 import React, { useState, useEffect } from 'react'
-import { Code, Server, Flame, Layout, Database } from 'lucide-react'
+import { Code, Server, Flame, Layout, Database, Workflow, Box, ShoppingBag, Sparkles, Globe, FileCode } from 'lucide-react'
 
 const ProgressCircles = () => {
     const [isVisible, setIsVisible] = useState(false)
     const [animatedPercentages, setAnimatedPercentages] = useState({})
 
     const skills = [
-        { name: 'JavaScript', percentage: 85, color: '#f59e0b', icon: <Code className="w-5 h-5 text-amber-500" /> },
         { name: 'React.js', percentage: 90, color: '#06b6d4', icon: <Flame className="w-5 h-5 text-cyan-500" /> },
-        { name: 'Next.js', percentage: 80, color: '#10b981', icon: <Layout className="w-5 h-5 text-emerald-500" /> },
-        { name: 'Node.js', percentage: 75, color: '#8b5cf6', icon: <Server className="w-5 h-5 text-purple-500" /> },
-        { name: 'CSS / Tailwind', percentage: 88, color: '#3b82f6', icon: <Layout className="w-5 h-5 text-blue-500" /> },
-        { name: 'MongoDB', percentage: 70, color: '#ef4444', icon: <Database className="w-5 h-5 text-rose-500" /> }
+        { name: 'Next.js', percentage: 85, color: '#10b981', icon: <Layout className="w-5 h-5 text-emerald-500" /> },
+        { name: 'JavaScript', percentage: 88, color: '#f59e0b', icon: <FileCode className="w-5 h-5 text-amber-500" /> },
+        { name: 'TypeScript', percentage: 82, color: '#3b82f6', icon: <Code className="w-5 h-5 text-blue-500" /> },
+        { name: 'Tailwind CSS', percentage: 92, color: '#06b6d4', icon: <Layout className="w-5 h-5 text-sky-500" /> },
+        { name: 'Node.js & Express', percentage: 80, color: '#8b5cf6', icon: <Server className="w-5 h-5 text-purple-500" /> },
+        { name: 'Redux & Zustand', percentage: 85, color: '#a855f7', icon: <Workflow className="w-5 h-5 text-purple-400" /> },
+        { name: 'Docker & CI/CD', percentage: 78, color: '#0284c7', icon: <Box className="w-5 h-5 text-cyan-600" /> },
+        { name: 'MongoDB', percentage: 75, color: '#ef4444', icon: <Database className="w-5 h-5 text-rose-500" /> },
+        { name: 'REST & React Query', percentage: 88, color: '#ec4899', icon: <Globe className="w-5 h-5 text-pink-500" /> },
+        { name: 'Shopify (Liquid)', percentage: 80, color: '#10b981', icon: <ShoppingBag className="w-5 h-5 text-emerald-600" /> },
+        { name: 'AI Coding Tools', percentage: 92, color: '#6366f1', icon: <Sparkles className="w-5 h-5 text-indigo-500" /> }
     ]
 
     useEffect(() => {
@@ -34,7 +40,7 @@ const ProgressCircles = () => {
                         [skill.name]: Math.round(current)
                     }))
                 }, 20)
-            }, index * 150) // Stagger animations
+            }, index * 100) // Stagger animations
         })
     }, [])
 
@@ -88,7 +94,7 @@ const ProgressCircles = () => {
                     </div>
                 </div>
                 {/* Skill Title info */}
-                <h3 className="text-base font-bold text-slate-800 dark:text-slate-200 text-center transition-colors duration-300 group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                <h3 className="text-sm font-bold text-slate-800 dark:text-slate-200 text-center transition-colors duration-300 group-hover:text-blue-600 dark:group-hover:text-blue-400">
                     {skill.name}
                 </h3>
             </div>
@@ -102,7 +108,7 @@ const ProgressCircles = () => {
                     <h2 className='text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white'>My Technical Skills</h2>
                     <div className="w-16 h-1.5 bg-gradient-to-r from-blue-600 to-indigo-500 dark:from-blue-400 dark:to-indigo-300 rounded-full mx-auto mt-4 mb-5"></div>
                     <p className="text-slate-650 dark:text-slate-400 max-w-2xl mx-auto">
-                        A detailed breakdown of my technical capability and skill levels across key modern web frameworks and tools.
+                        A detailed breakdown of my technical capability and skill levels across key modern web frameworks, cloud technologies, and tools.
                     </p>
                 </div>
                 
