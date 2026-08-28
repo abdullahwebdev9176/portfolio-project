@@ -16,7 +16,7 @@ const ProgressCircles = () => {
         { name: 'Redux & Zustand', percentage: 85, color: '#a855f7', icon: <Workflow className="w-5 h-5 text-purple-400" /> },
         { name: 'Docker & CI/CD', percentage: 78, color: '#0284c7', icon: <Box className="w-5 h-5 text-cyan-600" /> },
         { name: 'MongoDB', percentage: 75, color: '#ef4444', icon: <Database className="w-5 h-5 text-rose-500" /> },
-        { name: 'REST & React Query', percentage: 88, color: '#ec4899', icon: <Globe className="w-5 h-5 text-pink-500" /> },
+        { name: 'React Query', percentage: 88, color: '#ec4899', icon: <Globe className="w-5 h-5 text-pink-500" /> },
         { name: 'Shopify (Liquid)', percentage: 80, color: '#10b981', icon: <ShoppingBag className="w-5 h-5 text-emerald-600" /> },
         { name: 'AI Coding Tools', percentage: 92, color: '#6366f1', icon: <Sparkles className="w-5 h-5 text-indigo-500" /> }
     ]
