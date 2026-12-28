@@ -1,3 +1,5 @@
+// import GithubActivity from "@/components/homeComponents/GithubActivity";
+import Testimonials from "@/components/homeComponents/Testimonials";
 import { siteUrl, title, description } from "./site";
 import TechnologyStrip from "@/components/homeComponents/TechnologyStrip";
 import AboutSection from "@/components/homeComponents/AboutSection";
@@ -37,6 +39,8 @@ export default function Home() {
       <AboutSection />
       <OfferSection />
       <SkillsSection />
+      {/* <GithubActivity /> */}
+      <Testimonials />
       <ContactFormSection />
     </div>
   );
