@@ -21,10 +21,10 @@ const LayoutProviders = ({ children }) => {
 
   return (
     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
-      <div className="flex flex-col min-h-screen relative overflow-hidden">
+      <div className="flex flex-col min-h-screen relative overflow-clip">
         {/* Ambient background decoration */}
-        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-blue-500/10 blur-[120px] pointer-events-none -z-10" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-purple-500/10 blur-[120px] pointer-events-none -z-10" />
+        <div className="absolute top-0 left-[-10%] w-[50%] h-[650px] rounded-full bg-blue-500/10 blur-[120px] pointer-events-none -z-10" />
+        <div className="absolute bottom-0 right-[-10%] w-[50%] h-[700px] rounded-full bg-purple-500/10 blur-[120px] pointer-events-none -z-10" />
         
         {/* Dynamic Dark Mode Mouse-Follow Glow */}
         <div 

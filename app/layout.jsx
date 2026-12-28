@@ -1,4 +1,3 @@
-import { Geist_Mono } from "next/font/google";
 import { Poppins, Inter } from "next/font/google"; 
 import "./globals.css";
 import LayoutProviders from "@/providers/LayoutProviders";
@@ -18,9 +17,9 @@ const inter = Inter({
 });
 
 export const metadata = {
-  title: "Muhammad Abdullah Portfolio",
+  title: "Muhammad Abdullah | Full Stack Developer",
   description:
-    "Muhammad Abdullah's personal portfolio website showcasing projects and skills.",
+    "Full Stack Developer in Islamabad, Pakistan. Explore my work with React, Next.js, Node.js, Python, Shopify and AI-powered document search.",
 };
 
 

@@ -7,7 +7,7 @@ import { Github, Linkedin, Mail, Heart } from 'lucide-react'
 const Footer = () => {
   return (
     <footer className="bg-slate-50 dark:bg-slate-950 border-t border-gray-200/25 dark:border-gray-950/20 transition-all duration-300 py-12">
-      <div className="container mx-auto px-4 md:px-8">
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           {/* Logo & Info */}
           <div className="flex flex-col items-center md:items-start text-center md:text-left gap-2">
@@ -15,7 +15,7 @@ const Footer = () => {
               Muhammad Abdullah
             </Link>
             <p className="text-sm text-slate-500 dark:text-slate-400">
-              Building high-performance, beautiful web interfaces.
+              Full Stack Developer · Islamabad, Pakistan
             </p>
           </div>
 
