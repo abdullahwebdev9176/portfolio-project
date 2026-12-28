@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+import CvPreview from './CvPreview'
 import ExperienceTimeline from './ExperienceTimeline'
 
 export default function AboutSection() {
@@ -13,10 +13,7 @@ export default function AboutSection() {
         <p className="body-copy mt-4">
           I also build tools that answer questions about documents. I use LangChain to process the text, Pinecone to find relevant passages and Gemini to write answers based on those passages.
         </p>
-        <a className="mt-6 inline-flex items-center gap-1.5 font-semibold text-blue-600 hover:underline dark:text-blue-400"
-          href="/Muhammad_Abdullah_CV.pdf" target="_blank" rel="noreferrer">
-          View CV (PDF) <ArrowUpRight size={18} />
-        </a>
+        <CvPreview />
       </div>
       <ExperienceTimeline />
     </section>

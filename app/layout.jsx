@@ -1,5 +1,6 @@
 import { Poppins, Inter } from "next/font/google"; 
 import "./globals.css";
+import { siteUrl, title, description } from "./site";
 import LayoutProviders from "@/providers/LayoutProviders";
 
 // ✅ Headings font
@@ -17,11 +18,12 @@ const inter = Inter({
 });
 
 export const metadata = {
-  title: "Muhammad Abdullah | Full Stack Developer",
-  description:
-    "Full Stack Developer in Islamabad, Pakistan. Explore my work with React, Next.js, Node.js, Python, Shopify and AI-powered document search.",
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  authors: [{ name: "Muhammad Abdullah", url: siteUrl }],
+  twitter: { card: "summary_large_image" },
 };
-
 
 export default function RootLayout({ children }) {
   return (

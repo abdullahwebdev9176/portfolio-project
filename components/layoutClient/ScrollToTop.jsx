@@ -1,42 +1,43 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { ArrowUp } from 'lucide-react'
+import { SiWhatsapp } from 'react-icons/si'
 
-const ScrollToTop = () => {
+export default function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false)
+  const [contactVisible, setContactVisible] = useState(false)
+  const pathname = usePathname()
 
   useEffect(() => {
-    const toggleVisibility = () => {
-      if (window.scrollY > 300) {
-        setIsVisible(true)
-      } else {
-        setIsVisible(false)
-      }
+    const onScroll = () => setIsVisible(window.scrollY > 300)
+    const observer = new IntersectionObserver(([entry]) => setContactVisible(entry.isIntersecting))
+    const contact = document.getElementById('contact')
+    if (contact) observer.observe(contact)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', onScroll)
     }
-
-    window.addEventListener('scroll', toggleVisibility)
-    return () => window.removeEventListener('scroll', toggleVisibility)
-  }, [])
-
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    })
-  }
+  }, [pathname])
 
   return (
-    <button
-      onClick={scrollToTop}
-      className={`fixed bottom-6 right-6 z-50 p-3 rounded-full glass border border-slate-200/50 dark:border-slate-800/60 shadow-xl hover:shadow-blue-500/10 text-slate-700 dark:text-slate-350 hover:text-blue-600 dark:hover:text-blue-400 hover:scale-110 transition-all duration-300 cursor-pointer ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
-      }`}
-      aria-label="Back to Top"
-    >
-      <ArrowUp className="w-5 h-5" />
-    </button>
+    <div className="fixed right-1 bottom-2 z-40 flex flex-col items-center gap-3 sm:right-6 sm:bottom-6">
+      {isVisible && (
+        <button onClick={() => window.scrollTo({ top: 0 })}
+          className="glass cursor-pointer rounded-full p-2 sm:p-3 shadow-lg transition hover:text-blue-500"
+          aria-label="Back to Top">
+          <ArrowUp size={19} />
+        </button>
+      )}
+      {pathname === '/' && !contactVisible && (
+        <a href="https://wa.me/923460779176" target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"
+          className="hidden lg:block rounded-full bg-emerald-600 p-3 text-white shadow-lg transition hover:scale-105 hover:bg-emerald-700">
+          <SiWhatsapp size={22} />
+        </a>
+      )}
+    </div>
   )
 }
-
-export default ScrollToTop

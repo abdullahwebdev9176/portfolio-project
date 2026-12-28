@@ -1,3 +1,4 @@
+import HeroStats from './HeroStats'
 import HeroTitle from './HeroTitle'
 import Image from 'next/image'
 import { ArrowDownRight, Download, Github, Linkedin, Mail, MapPin } from 'lucide-react'
@@ -14,11 +15,11 @@ function Portrait() {
             className="object-cover object-top" />
         </div>
       </div>
-      <div aria-hidden="true">
-        <div className="orbit-icon left-[3%] top-[13%] text-cyan-600 dark:text-cyan-300 animate-float-slow">
+      <div className="tech-orbit absolute inset-0" aria-hidden="true">
+        <div className="orbit-icon text-cyan-600 dark:text-cyan-300">
           <SiReact />
         </div>
-        <div className="orbit-icon right-[-10%] top-[20%] animate-float-medium">
+        <div className="orbit-icon">
           <svg width="1em" height="1em">
             <linearGradient id="python-colors" x2="0.6" y2="1">
               <stop offset="48%" stopColor="#458acf" />
@@ -27,10 +28,10 @@ function Portrait() {
             <SiPython fill="url(#python-colors)" />
           </svg>
         </div>
-        <div className="orbit-icon bottom-[7%] left-[-9%] animate-float-medium">
+        <div className="orbit-icon">
           <SiNextdotjs />
         </div>
-        <div className="orbit-icon bottom-[1%] right-[2%] text-green-600 dark:text-green-400 animate-float-fast">
+        <div className="orbit-icon text-green-600 dark:text-green-400">
           <SiNodedotjs />
         </div>
       </div>
@@ -40,7 +41,7 @@ function Portrait() {
 
 export default function HeroSection() {
   return (
-    <section className="grid items-center gap-11 py-10 sm:gap-14 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:py-24">
+    <section className="grid items-center gap-11 py-10 sm:gap-14 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:py-16">
       <div className="text-center lg:text-left">
         <a href="#contact" className="inline-flex items-center gap-2.5 rounded-full border border-blue-500/20 bg-blue-500/5 px-3.5 py-1.5 text-xs font-medium text-blue-700 dark:text-blue-300 hover:border-blue-400">
           <span className="size-2 rounded-full bg-emerald-500 ring-4 ring-emerald-500/15" />
@@ -51,8 +52,9 @@ export default function HeroSection() {
           Full Stack Developer
         </p>
         <p className="mx-auto mt-4 max-w-[32rem] leading-[1.75] text-slate-600 sm:text-lg lg:mx-0 dark:text-slate-300">
-          I’ve built 40+ websites and apps in 3 years, from local marketplaces to AI search tools. I work with React, Next.js, Node.js and Python.
+          I build local marketplaces, online stores and AI search tools with React, Next.js, Node.js and Python.
         </p>
+        <HeroStats />
         <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
           <a href="#projects" className="primary-action">
             View projects <ArrowDownRight size={18} />

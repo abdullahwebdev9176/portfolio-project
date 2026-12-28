@@ -7,17 +7,16 @@ import ScrollToTop from '@/components/layoutClient/ScrollToTop'
 import { ThemeProvider } from 'next-themes'
 
 const LayoutProviders = ({ children }) => {
-  // Cursor glow tracker logic
+  const glow = React.useRef(null)
   useEffect(() => {
-    const handleMouseMove = (e) => {
-      document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
-      document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
-    };
-    window.addEventListener('pointermove', handleMouseMove);
-    return () => {
-      window.removeEventListener('pointermove', handleMouseMove);
-    };
-  }, []);
+    const media = window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)')
+    const move = event => {
+      if (!media.matches) return
+      glow.current.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`
+    }
+    window.addEventListener('pointermove', move)
+    return () => window.removeEventListener('pointermove', move)
+  }, [])
 
   return (
     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
@@ -26,13 +25,7 @@ const LayoutProviders = ({ children }) => {
         <div className="absolute top-0 left-[-10%] w-[50%] h-[650px] rounded-full bg-blue-500/10 blur-[120px] pointer-events-none -z-10" />
         <div className="absolute bottom-0 right-[-10%] w-[50%] h-[700px] rounded-full bg-purple-500/10 blur-[120px] pointer-events-none -z-10" />
         
-        {/* Dynamic Dark Mode Mouse-Follow Glow */}
-        <div 
-          className="pointer-events-none fixed inset-0 z-30 opacity-0 dark:opacity-100 transition-opacity duration-300"
-          style={{
-            background: 'radial-gradient(600px at var(--mouse-x, 0px) var(--mouse-y, 0px), rgba(59, 130, 246, 0.04), transparent 80%)'
-          }}
-        />
+        <div ref={glow} aria-hidden="true" className="pointer-glow pointer-events-none fixed -top-80 -left-80 z-30 size-[40rem] rounded-full motion-reduce:hidden" />
 
         <Header />
         <main className="flex-grow grid-bg">

@@ -2,13 +2,20 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Check, Star } from 'lucide-react'
+import PreviewDialog from './PreviewDialog'
 import { assets } from '@/Assets/data'
 
 const featured = [
   {
     title: 'Service Markaz',
     desc: 'I built a marketplace where people can find verified providers nearby, read reviews and get in touch. I added JWT sign-in and provider analytics, then deployed it on AWS.',
+    challenge: "How can someone find a trusted provider close to home?",
+    features: [
+      "Search by location using database-backed filters",
+      "Compare verified profiles, reviews and featured listings",
+      "Track leads and activity from a provider dashboard"
+    ],
     image: assets.serviceMarkaz,
     link: 'https://www.servicemarkaz.com/',
     tags: ['Next.js', 'React', 'MongoDB', 'Tailwind CSS', 'AWS']
@@ -16,6 +23,12 @@ const featured = [
   {
     title: 'Strongs Marine',
     desc: 'I connected the dealership site to live inventory APIs so buyers can filter new and pre-owned boats by brand, check availability and explore pricing and specifications.',
+    challenge: "How can shoppers tell which boats are available before visiting a dealer?",
+    features: [
+      "Pull inventory, prices and availability from REST APIs",
+      "Filter new and pre-owned boats and yachts",
+      "Connect listings with service, location and financing information"
+    ],
     image: assets.strongsMarine,
     link: 'https://www.strongsmarine.com/',
     tags: ['React', 'Next.js', 'REST APIs']
@@ -23,6 +36,12 @@ const featured = [
   {
     title: 'Singleton Marine',
     desc: 'I built location-based inventory and a side-by-side boat comparison tool. Customers can compare specifications and contact their local dealership through HubSpot forms.',
+    challenge: "How can buyers compare models across dealerships without losing their selected location?",
+    features: [
+      "Show nearby inventory, services and store information",
+      "Compare boat specifications side by side",
+      "Route inquiries through dynamically configured HubSpot forms"
+    ],
     image: assets.singletonMarine,
     link: 'https://singletonmarine.com/',
     tags: ['React', 'Next.js', 'HubSpot', 'Termly']
@@ -30,6 +49,12 @@ const featured = [
   {
     title: 'Wake Works',
     desc: 'I turned the store designs into responsive Shopify layouts, built custom Liquid sections and integrated third-party apps for the storefront.',
+    challenge: "How can a custom storefront stay consistent across screen sizes and remain easy to edit?",
+    features: [
+      "Translate the approved designs into responsive layouts",
+      "Build reusable sections with Shopify Liquid",
+      "Configure and integrate third-party storefront apps"
+    ],
     image: assets.wakeWorks,
     link: 'https://wakeworks.com/',
     tags: ['Shopify', 'Liquid', 'JavaScript']
@@ -41,6 +66,11 @@ const projects = [
   {
     title: "Tobler Marina",
     desc: "Built the frontend and backend, developing multiple modules including inventory management, dealership listings, and team management.",
+    challenge: "How can the marina manage inventory, dealership information and staff listings together?",
+    features: [
+      "Build the inventory management module",
+      "Organize dealership listings and team information"
+    ],
     image: assets.tobler,
     link: "https://www.toblermarina.com/",
     tags: ["Node.js", "APIs", "jQuery", "Bootstrap", "CSS"]
@@ -48,6 +78,11 @@ const projects = [
   {
     title: "Chelan Bay Marina",
     desc: "Built the frontend and backend, developing multiple modules including inventory management and dealership listings.",
+    challenge: "How can boat shoppers browse inventory alongside dealership information?",
+    features: [
+      "Connect front-end inventory views to back-end data",
+      "Build dealership listings for the marina"
+    ],
     image: assets.chelanBay,
     link: "https://chelanbaymarina.com/",
     tags: ["Node.js", "APIs", "jQuery", "Bootstrap", "CSS"]
@@ -55,6 +90,11 @@ const projects = [
   {
     title: "Bay Marine Boats",
     desc: "Built the complete frontend and backend, developing multiple modules including teams, tournament results, and careers.",
+    challenge: "How can visitors find staff, tournament results and open positions in one place?",
+    features: [
+      "Build team and careers pages",
+      "Publish tournament results through a dedicated module"
+    ],
     image: assets.bayMarine,
     link: "https://www.baymarineboats.com/",
     tags: ["Node.js", "APIs", "jQuery", "Bootstrap", "CSS"]
@@ -62,6 +102,11 @@ const projects = [
   {
     title: "Pocket Yacht Company",
     desc: "Built the complete frontend and backend, developing multiple modules including teams and careers.",
+    challenge: "How can customers and job applicants find the right company information?",
+    features: [
+      "Create team profiles for visitors",
+      "Develop the careers module across the frontend and backend"
+    ],
     image: assets.pocketYachtCompany,
     link: "https://pocketyachtco.com/",
     tags: ["Node.js", "APIs", "jQuery", "Bootstrap", "CSS"]
@@ -69,6 +114,11 @@ const projects = [
   {
     title: "Blog Website",
     desc: "A modern healthcare blogging platform with optimized performance, high readability, and clean typography.",
+    challenge: "How can longer health articles stay readable on smaller screens?",
+    features: [
+      "Use clear typography for articles",
+      "Deliver responsive pages with Next.js and Tailwind CSS"
+    ],
     image: assets.blogImg,
     link: "https://hafsa-health-blogger.vercel.app/",
     tags: ["Next.js", "React", "Tailwind CSS"]
@@ -76,6 +126,11 @@ const projects = [
   {
     title: "AlKhidmet Website",
     desc: "A welfare foundation platform highlighting community campaigns, volunteering, and online donation channels.",
+    challenge: "How can visitors move from learning about a campaign to taking part?",
+    features: [
+      "Showcase community campaigns",
+      "Surface volunteer opportunities and online donation channels"
+    ],
     image: assets.alkhidmet,
     link: "https://alkhidmat-foundation-chiniot.vercel.app/",
     tags: ["Next.js", "React", "Tailwind CSS", "Vercel"]
@@ -83,13 +138,59 @@ const projects = [
   {
     title: "CSTATS Website",
     desc: "A statistics and data analytics dashboard featuring real-time data charts and clean metrics filtering.",
+    challenge: "How can users explore real-time statistics without losing sight of the metrics they need?",
+    features: [
+      "Display API data in charts",
+      "Filter metrics in a responsive React dashboard"
+    ],
     image: assets.cstats,
     link: "https://cstats.io/",
     tags: ["React", "Tailwind CSS", "APIs"]
   }
 ]
 
+function TechnologyTags({ tags }) {
+  return (
+    <ul className="flex flex-wrap gap-2">
+      {tags.map(tag => (
+        <li key={tag} className="rounded-md bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700 dark:bg-blue-500/10 dark:text-blue-300">{tag}</li>
+      ))}
+    </ul>
+  )
+}
+
+function ProjectDetails({ project, onDismiss }) {
+  return (
+    <PreviewDialog title={project.title} onDismiss={onDismiss}
+      actions={
+        <a href={project.link} target="_blank" rel="noreferrer" className="primary-action">
+          Visit website <ArrowUpRight size={17} />
+        </a>
+      }>
+      <Image src={project.image} loading="eager" placeholder="blur" alt={`${project.title} website`} sizes="(min-width: 800px) 760px, 94vw" className="w-full" />
+      <div className="space-y-5 p-5 sm:p-7">
+        <div>
+          <h3 className="eyebrow">The challenge</h3>
+          <p className="font-medium sm:text-lg">{project.challenge}</p>
+        </div>
+        <div>
+          <h3 className="eyebrow">What I built</h3>
+          <ul className="space-y-2">
+            {project.features.map(feature => (
+              <li key={feature} className="body-copy flex gap-2 text-sm sm:text-base">
+                <Check className="mt-1 shrink-0 text-blue-500" size={17} />{feature}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <TechnologyTags tags={project.tags} />
+      </div>
+    </PreviewDialog>
+  )
+}
+
 export default function ProjectSection() {
+  const [selected, setSelected] = useState(null)
   const [filter, setFilter] = useState('Featured')
   const visibleProjects = filter === 'Featured' ? featured
     : projects.filter(project => filter === 'All' || project.tags.includes(filter))
@@ -112,27 +213,45 @@ export default function ProjectSection() {
       </div>
       <div className="grid gap-6 md:grid-cols-2" aria-live="polite">
         {visibleProjects.map(project => (
-          <a key={project.title} href={project.link} target="_blank" rel="noreferrer"
-            className="panel group flex flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-blue-500/60 hover:shadow-xl hover:shadow-blue-600/10">
-            <div className="relative aspect-[2.16] overflow-hidden border-b border-slate-500/15">
+          <article key={project.title} className="panel group flex flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-blue-500/60 hover:shadow-xl hover:shadow-blue-600/10">
+            <div className="flex items-center justify-between gap-2 bg-slate-100 px-4 py-2 text-xs dark:bg-slate-900">
+              <span className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+                <span aria-hidden="true" className="mr-1 hidden gap-1 sm:flex">
+                  {[1, 2, 3].map(dot => <span key={dot} className="size-1.5 rounded-full bg-slate-400/50" />)}
+                </span>
+                {new URL(project.link).hostname.replace(/^www\./, '')}
+              </span>
+              {featured.includes(project) && (
+                <span className="flex items-center gap-1 font-medium text-blue-700 dark:text-blue-300">
+                  <Star size={12} fill="currentColor" /> Featured
+                </span>
+              )}
+            </div>
+            <button className="project-preview relative aspect-[2.55] cursor-pointer overflow-hidden border-b border-slate-500/15"
+              aria-label={`Preview ${project.title}`} aria-haspopup="dialog" onClick={() => setSelected(project)}>
               <Image src={project.image} alt="" fill sizes="(min-width: 1240px) 560px, (min-width: 768px) 46vw, 95vw"
-                className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
-            </div>
+                className="object-cover object-top" />
+            </button>
             <div className="flex flex-1 flex-col p-5 sm:p-7">
-              <h3 className="flex items-center justify-between gap-3 text-xl font-semibold tracking-tight group-hover:text-blue-500 sm:text-2xl">
-                {project.title}
-                <ArrowUpRight className="text-blue-500 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
-              </h3>
+              <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">{project.title}</h3>
               <p className="body-copy mt-3 mb-5 text-sm sm:text-base">{project.desc}</p>
-              <ul className="mt-auto flex flex-wrap gap-2">
-                {project.tags.map(tag => (
-                  <li key={tag} className="rounded-md bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700 dark:bg-blue-500/10 dark:text-blue-300">{tag}</li>
-                ))}
-              </ul>
+              <div className="mt-auto">
+                <TechnologyTags tags={project.tags} />
+                <div className="mt-5 flex items-center justify-between gap-2 border-t border-slate-500/15 pt-4 text-sm font-semibold">
+                  <button className="inline-flex cursor-pointer items-center gap-1.5 text-blue-700 hover:underline dark:text-blue-400"
+                    aria-haspopup="dialog" onClick={() => setSelected(project)}>
+                    View details <ArrowRight size={16} />
+                  </button>
+                  <a href={project.link} className="inline-flex items-center gap-1 hover:text-blue-500" target="_blank" rel="noreferrer">
+                    Live site <ArrowUpRight size={16} />
+                  </a>
+                </div>
+              </div>
             </div>
-          </a>
+          </article>
         ))}
       </div>
+      {selected && <ProjectDetails project={selected} onDismiss={() => setSelected(null)} />}
     </section>
   )
 }

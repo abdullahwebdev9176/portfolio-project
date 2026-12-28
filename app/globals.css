@@ -71,14 +71,14 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Glassmorphism custom classes */
 .glass {
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .dark .glass {
-  background: rgba(11, 17, 34, 0.6);
+  background: rgba(11, 17, 34, 0.95);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.05);
@@ -99,44 +99,24 @@ h1, h2, h3, h4, h5, h6 {
     linear-gradient(to bottom, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
 }
 
-/* Custom Floating Animations */
-@keyframes float-slow {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-10px) rotate(2deg);
-  }
+/* The inner rotation keeps each logo upright while the ring turns. */
+@keyframes orbit {
+  to { transform: rotate(1turn); }
 }
 
-@keyframes float-medium {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-15px) rotate(-3deg);
-  }
+.tech-orbit {
+  pointer-events: none;
 }
 
-@keyframes float-fast {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-8px) rotate(1deg);
-  }
-}
+.orbit-icon:nth-child(1) { top: 0; left: 0; }
+.orbit-icon:nth-child(2) { top: 0; right: 0; }
+.orbit-icon:nth-child(3) { bottom: 0; left: 0; }
+.orbit-icon:nth-child(4) { bottom: 0; right: 0; }
 
-.animate-float-slow {
-  animation: float-slow 6s ease-in-out infinite;
-}
-
-.animate-float-medium {
-  animation: float-medium 5s ease-in-out infinite;
-}
-
-.animate-float-fast {
-  animation: float-fast 4s ease-in-out infinite;
+@media (prefers-reduced-motion: no-preference) {
+  .tech-orbit { animation: orbit 72s linear infinite; }
+  .orbit-icon { animation: orbit 72s linear infinite reverse; }
+  .portrait:hover :is(.tech-orbit, .orbit-icon) { animation-play-state: paused; }
 }
 
 .portrait::before,
@@ -216,7 +196,94 @@ h1, h2, h3, h4, h5, h6 {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .animate-float-medium, .animate-float-slow, .animate-float-fast {
-    animation: none;
+}
+
+html:has(.preview-dialog[open]) {
+  overflow: hidden;
+}
+
+@keyframes preview-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .preview-dialog[open] { animation: preview-in 200ms ease-out; }
+}
+
+.nav-item { position: relative; }
+.nav-item[aria-current] { color: var(--primary-hover); }
+.nav-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  height: 2px;
+  width: 1.5rem;
+  border-radius: 4px;
+  background: var(--primary);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 180ms ease-out;
+}
+.nav-item[aria-current]::after { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-preview img { transition: object-position 1.8s ease-in-out; }
+  article:is(:hover, :focus-within) .project-preview img { object-position: center bottom; }
+}
+
+@keyframes logo-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes timeline-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo-window { mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent); }
+  .logo-track { animation: logo-scroll 42s linear infinite; }
+  .logo-track[data-paused="true"] { animation-play-state: paused; }
+  .skill-list { animation: preview-in 260ms ease-out; }
+  .panel, .grid-bg, header.glass { transition: background-color 250ms, border-color 250ms, transform 250ms, box-shadow 250ms; }
+
+  @supports (animation-timeline: view()) {
+    .portfolio-section > .section-title, #experience li, #services .panel, #projects article, #contact > div {
+      animation: preview-in linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 25%;
+    }
+
+    #experience li::after {
+      content: "";
+      position: absolute;
+      inset: 3rem auto 0 1.5rem;
+      width: 2px;
+      background: linear-gradient(#2563eb, #818cf8);
+      transform-origin: top;
+      animation: timeline-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 20% entry 100%;
+    }
+    #experience li:last-child::after { display: none; }
   }
+}
+
+.pointer-glow {
+  background: radial-gradient(circle, rgb(59 130 246 / 6%), transparent 70%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sent-confirmation { animation: preview-in 280ms ease-out; }
+  .sent-confirmation svg { animation: confirm-message 420ms ease-out; }
+}
+
+@keyframes confirm-message {
+  from { transform: scale(0.5); }
+  70% { transform: scale(1.2); }
+}
+
+@media (pointer: coarse) {
+  .pointer-glow { display: none; }
 }

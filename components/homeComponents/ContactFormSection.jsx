@@ -2,12 +2,12 @@
 
 import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { Mail, Phone, MapPin, Send, User, MessageSquare, MessageCircle, Github, Linkedin, FileText } from 'lucide-react'
+import { Mail, Phone, MapPin, Send, User, MessageSquare, MessageCircle, Github, Linkedin, FileText, CircleCheck } from 'lucide-react'
 import Link from 'next/link'
 
 const ContactFormSection = () => {
     const [isSubmitting, setIsSubmitting] = useState(false)
-    const [submitMessage, setSubmitMessage] = useState('')
+    const [status, setStatus] = useState(null)
 
     const {
         register,
@@ -18,7 +18,7 @@ const ContactFormSection = () => {
 
     const onSubmit = async (data) => {
         setIsSubmitting(true)
-        setSubmitMessage('')
+        setStatus(null)
 
         try {
             const response = await fetch('/api/contact', {
@@ -32,13 +32,13 @@ const ContactFormSection = () => {
             const result = await response.json()
 
             if (response.ok && result.success) {
-                setSubmitMessage('Message sent successfully! I\'ll get back to you soon.')
+                setStatus('sent')
                 reset()
             } else {
-                setSubmitMessage(result.error || 'Something went wrong. Please try again.')
+                setStatus('error')
             }
         } catch (error) {
-            setSubmitMessage('Could not connect to the mail server. Please try again.')
+            setStatus('error')
         } finally {
             setIsSubmitting(false)
         }
@@ -270,15 +270,20 @@ const ContactFormSection = () => {
                             )}
                         </button>
 
-                        {/* Success/Error Message */}
-                        {submitMessage && (
-                            <div className={`p-4 rounded-xl text-center text-sm font-semibold border ${submitMessage.includes('successfully')
-                                    ? 'bg-green-50 dark:bg-green-950/20 text-green-800 dark:text-green-400 border-green-200/50 dark:border-green-900/30'
-                                    : 'bg-red-50 dark:bg-red-950/20 text-red-800 dark:text-red-400 border-red-200/50 dark:border-red-900/30'
-                                }`}>
-                                {submitMessage}
-                            </div>
-                        )}
+                        <div role="status" aria-live="polite" className="empty:hidden">
+                            {status === 'sent' && (
+                                <div className="sent-confirmation flex items-center justify-center gap-3 rounded-xl bg-emerald-500/10 p-4 text-sm font-semibold text-emerald-800 dark:text-emerald-300">
+                                    <CircleCheck className="shrink-0" aria-hidden="true" />
+                                    Message sent! I’ll get back to you soon.
+                                </div>
+                            )}
+                            {status === 'error' && (
+                                <p className="rounded-xl bg-red-500/10 p-4 text-sm text-red-800 dark:text-red-300">
+                                    The message couldn’t be sent. Please try again or{' '}
+                                    <a href="mailto:abdullahverse9176@gmail.com" className="font-semibold underline">email me directly</a>.
+                                </p>
+                            )}
+                        </div>
                     </form>
                 </div>
             </div>
