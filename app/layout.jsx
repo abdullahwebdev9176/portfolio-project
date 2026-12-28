@@ -14,11 +14,11 @@ const poppins = Poppins({
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"], // readability
 });
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || "B1OxtRcl2gbtaTGSchftTtCjLFrB1yF7dUWjx3_yGD0" },
   title,
   description,
   authors: [{ name: "Muhammad Abdullah", url: siteUrl }],

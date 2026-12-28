@@ -2,7 +2,6 @@
 
 import React, { useState, useRef, useEffect } from 'react'
 import { Upload, Download, Settings, Image as ImageIcon, FileImage, AlertCircle, CheckCircle2, Archive } from 'lucide-react'
-import JSZip from 'jszip'
 
 /**
  * Enhanced Image Converter Component
@@ -336,7 +335,7 @@ const ImageConverter = () => {
     }
 
     try {
-      // Create a new JSZip instance
+      const { default: JSZip } = await import('jszip')
       const zip = new JSZip()
 
       // Create a folder inside the ZIP for organization
@@ -419,10 +418,10 @@ const ImageConverter = () => {
             Developer Tools
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mb-4">
-            Image Format Converter
+            Free Online Image Converter
           </h1>
           <p className="text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            Convert multiple images to modern formats instantly. Bulk upload files, select options, and compile them into ZIP archives with ease.
+            Convert PNG or JPG to WebP, or choose JPG or PNG as your output. Upload multiple images and download them individually or together in a ZIP file.
           </p>
         </div>
 

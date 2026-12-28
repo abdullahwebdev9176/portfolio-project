@@ -34,3 +34,12 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Portfolio search setup
+
+The canonical origin is set in `app/site.js`. Keep it aligned with the production domain.
+Project cards, detail pages and the sitemap share `Assets/projects.js`. Keep published slugs stable.
+
+`GOOGLE_SITE_VERIFICATION` overrides the included public verification token. Use only the content value from the Google Search Console HTML verification tag for the URL-prefix property `https://buildwithabdullah.vercel.app/`.
+
+Deploy the site. Verify the property in Search Console, then submit `https://buildwithabdullah.vercel.app/sitemap.xml`. Keep the verification value in future builds.

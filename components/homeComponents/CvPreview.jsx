@@ -67,7 +67,7 @@ export default function CvPreview() {
           </>}>
           <div style={{ width: `${zoom}%` }} className="space-y-3 bg-slate-500/10 p-2 sm:p-4">
             {[firstPage, secondPage].map((page, index) => (
-              <Image key={page.src} src={page} unoptimized alt={`CV page ${index + 1} of 2`} className="w-full shadow-sm" />
+              <Image key={page.src} src={page} unoptimized alt={`Muhammad Abdullah, Full Stack Developer, CV page ${index + 1} of 2`} className="w-full shadow-sm" />
             ))}
           </div>
         </PreviewDialog>

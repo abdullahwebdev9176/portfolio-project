@@ -1,6 +1,7 @@
 // import GithubActivity from "@/components/homeComponents/GithubActivity";
 import Testimonials from "@/components/homeComponents/Testimonials";
-import { siteUrl, title, description } from "./site";
+import StructuredData from "@/components/StructuredData";
+import { author, pageMetadata, title, description } from "./site";
 import TechnologyStrip from "@/components/homeComponents/TechnologyStrip";
 import AboutSection from "@/components/homeComponents/AboutSection";
 import ContactFormSection from "@/components/homeComponents/ContactFormSection";
@@ -9,19 +10,15 @@ import OfferSection from "@/components/homeComponents/OfferSection";
 import SkillsSection from "@/components/homeComponents/SkillsSection";
 import ProjectSection from "@/components/homeComponents/ProjectSection";
 
-export const metadata = {
-  alternates: { canonical: "/" },
-  openGraph: { type: "website", url: siteUrl, title, description },
-};
+export const metadata = pageMetadata("/", title, description);
 
 const profile = {
-  "@context": "https://schema.org",
   "@type": "ProfilePage",
   mainEntity: {
-    "@type": "Person",
-    name: "Muhammad Abdullah",
+    ...author,
     jobTitle: "Full Stack Developer",
-    url: siteUrl,
+    address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
+    knowsAbout: ["React", "Next.js", "Node.js", "Shopify", "Python", "MongoDB"],
     sameAs: [
       "https://github.com/abdullahverse9176",
       "https://www.linkedin.com/in/abdullah-fullstackdev/",
@@ -32,7 +29,7 @@ const profile = {
 export default function Home() {
   return (
     <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-12">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profile) }} />
+      <StructuredData data={profile} />
       <HeroSection />
       <TechnologyStrip />
       <ProjectSection />
