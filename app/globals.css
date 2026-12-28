@@ -287,3 +287,9 @@ html:has(.preview-dialog[open]) {
 @media (pointer: coarse) {
   .pointer-glow { display: none; }
 }
+
+@layer components {
+  .preview-control {
+    @apply grid size-9 shrink-0 cursor-pointer place-items-center rounded-full border border-slate-400/30 transition enabled:hover:border-blue-500 enabled:hover:text-blue-500 disabled:cursor-default disabled:opacity-40 sm:size-10;
+  }
+}

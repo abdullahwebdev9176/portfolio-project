@@ -1,9 +1,51 @@
 'use client'
 
-import React, { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { Mail, Phone, MapPin, Send, User, MessageSquare, MessageCircle, Github, Linkedin, FileText, CircleCheck } from 'lucide-react'
+import { Mail, Phone, MapPin, Send, User, MessageSquare, MessageCircle, Github, Linkedin, FileText, CircleCheck, Copy, Check } from 'lucide-react'
 import Link from 'next/link'
+
+const email = 'abdullahverse9176@gmail.com'
+
+function EmailAddress() {
+    const [feedback, setFeedback] = useState('')
+    const address = useRef(null)
+
+    useEffect(() => {
+        if (!feedback) return
+        const timer = setTimeout(() => setFeedback(''), 3000)
+        return () => clearTimeout(timer)
+    }, [feedback])
+
+    async function copy() {
+        try {
+            await navigator.clipboard.writeText(email)
+            setFeedback('Copied!')
+        } catch {
+            if (!address.current) return
+            const range = document.createRange()
+            range.selectNodeContents(address.current)
+            const selection = window.getSelection()
+            selection.removeAllRanges()
+            selection.addRange(range)
+            setFeedback('Selected. Copy manually.')
+        }
+    }
+
+    return (
+        <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Email</span>
+                <button type="button" onClick={copy} aria-label="Copy email address"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-blue-700 hover:bg-blue-500/10 dark:text-blue-300">
+                    {feedback === 'Copied!' ? <Check size={14} /> : <Copy size={14} />}
+                    <span role="status">{feedback || 'Copy'}</span>
+                </button>
+            </div>
+            <a ref={address} href={`mailto:${email}`} className="select-all text-sm font-semibold wrap-anywhere hover:text-blue-500 sm:text-base">{email}</a>
+        </div>
+    )
+}
 
 const ContactFormSection = () => {
     const [isSubmitting, setIsSubmitting] = useState(false)
@@ -62,12 +104,7 @@ const ContactFormSection = () => {
                             <div className="max-[370px]:hidden shrink-0 size-10 sm:size-12 bg-blue-50 dark:bg-blue-950/50 rounded-xl flex items-center justify-center border border-blue-100/10">
                                 <Mail className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                             </div>
-                            <div className="min-w-0 text-left wrap-anywhere">
-                                <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Email</p>
-                                <Link href="mailto:abdullahverse9176@gmail.com" className="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-                                    abdullahverse9176@gmail.com
-                                </Link>
-                            </div>
+                            <EmailAddress />
                         </div>
 
                         <div className="flex items-center gap-3 p-3 sm:p-4 rounded-2xl border border-slate-200/60 dark:border-slate-800/50 bg-white dark:bg-slate-900/50 hover:border-blue-500/25 transition-all duration-300 shadow-xs">
@@ -280,7 +317,7 @@ const ContactFormSection = () => {
                             {status === 'error' && (
                                 <p className="rounded-xl bg-red-500/10 p-4 text-sm text-red-800 dark:text-red-300">
                                     The message couldn’t be sent. Please try again or{' '}
-                                    <a href="mailto:abdullahverse9176@gmail.com" className="font-semibold underline">email me directly</a>.
+                                    <a href={`mailto:${email}`} className="font-semibold underline">email me directly</a>.
                                 </p>
                             )}
                         </div>
