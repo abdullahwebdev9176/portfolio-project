@@ -17,6 +17,7 @@ const inter = Inter({
   weight: ["300", "400", "500", "600", "700"], // readability
 });
 
+
 export const metadata = {
   title: "Muhammad Abdullah Portfolio",
   description:
