@@ -1,19 +1,17 @@
 'use client'
 
 import Link from 'next/link'
-import React, { useState, useEffect } from 'react'
+import React, { useState, useSyncExternalStore } from 'react'
 import { useTheme } from 'next-themes'
 import { Menu, X, Sun, Moon } from 'lucide-react'
+
+const subscribe = () => () => {};
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  // Avoid hydration mismatch
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  // Match the server markup until hydration completes.
+  const mounted = useSyncExternalStore(subscribe, () => true, () => false);
 
   const handleMenuToggle = () => {
     setIsMenuOpen(!isMenuOpen);

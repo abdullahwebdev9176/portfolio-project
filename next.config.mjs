@@ -1,10 +1,4 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {
-  // Configure image domains if needed
-  images: {
-    domains: [], // Add your domains here if needed
-  },
-
-};
+const nextConfig = {};
 
 export default nextConfig;

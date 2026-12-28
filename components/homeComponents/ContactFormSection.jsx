@@ -51,7 +51,7 @@ const ContactFormSection = () => {
                     <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">Get in Touch</h2>
                     <div className="w-16 h-1.5 bg-gradient-to-r from-blue-600 to-indigo-500 dark:from-blue-400 dark:to-indigo-300 rounded-full mx-auto mt-4 mb-5"></div>
                     <p className="text-slate-655 dark:text-slate-400 max-w-xl mx-auto">
-                        Have a project in mind, want to collaborate, or have a job opportunity? Let's discuss it!
+                        Have a project in mind, want to collaborate, or have a job opportunity? Let&apos;s discuss it!
                     </p>
                 </div>
 
@@ -61,13 +61,13 @@ const ContactFormSection = () => {
                         <div className="text-center lg:text-left">
                             <span className="inline-flex items-center gap-1.5 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-4 border border-blue-500/15">
                                 <Sparkles className="w-3.5 h-3.5" />
-                                Let's Connect
+                                Let&apos;s Connect
                             </span>
                             <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
                                 Start a Conversation
                             </h3>
                             <p className="text-slate-500 dark:text-slate-400 leading-relaxed">
-                                I'm always open to discussing new web development projects, UI design challenges, full-time engineering roles, or freelance opportunities. Write to me, and let's build something awesome.
+                                I&apos;m always open to discussing new web development projects, UI design challenges, full-time engineering roles, or freelance opportunities. Write to me, and let&apos;s build something awesome.
                             </p>
                         </div>
 
