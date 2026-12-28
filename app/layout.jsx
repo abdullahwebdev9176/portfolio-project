@@ -23,6 +23,7 @@ export const metadata = {
     "Muhammad Abdullah's personal portfolio website showcasing projects and skills.",
 };
 
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
